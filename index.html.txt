@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Add Tether USDT Token</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+  h2 {
+    color: #0b74de;
+  }
+  button {
+    background-color: #0b74de;
+    border: none;
+    color: white;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background-color: #074a9e;
+  }
+</style>
+</head>
+<body>
+<h2>Add Tether USDT Token to Your Wallet</h2>
+<button id="addTokenButton">Add Tether USDT</button>
+<script>
+  async function addToken() {
+    if (!window.ethereum) {
+      alert('MetaMask or compatible wallet not detected');
+      return;
+    }
+    try {
+      const wasAdded = await window.ethereum.request({
+        method: 'wallet_watchAsset',
+        params: {
+          type: 'ERC20',
+          options: {
+            address: '0xb4A00f0b9dc8f6476dD0a07cF048E7f28B90a567',
+            symbol: 'USDT',
+            decimals: 18,
+            image: 'https://cryptologos.cc/logos/tether-usdt-logo.png?v=022'
+          },
+        },
+      });
+      if (wasAdded) {
+        alert('Token successfully added to your wallet!');
+      } else {
+        alert('Token addition was rejected.');
+      }
+    } catch (error) {
+      console.error(error);
+      alert('An error occurred while adding the token.');
+    }
+  }
+  document.getElementById('addTokenButton').onclick = addToken;
+</script>
+</body>
+</html>
